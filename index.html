@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="sw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="TIKTECH WiFi — chagua kifurushi, tumia vocha na jiunge na huduma ya WiFi.">
+  <title>TIKTECH WiFi | Unganisha kifaa chako</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="customer-page">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="TIKTECH WiFi mwanzo"><span class="brand-mark">T</span><span>TIKTECH <small>WiFi</small></span></a>
+    <span class="header-tag"><span class="live-dot"></span> WiFi access portal</span>
+  </header>
+  <main class="customer-layout">
+    <section class="main-column">
+      <div class="welcome-block">
+        <p class="eyebrow">KARIBU TIKTECH</p>
+        <h1>Internet yako,<br><span>kwa urahisi.</span></h1>
+        <p class="lead">Chagua kifurushi kinachokufaa. Unaweza kutumia simu, tablet au laptop yenye WiFi.</p>
+      </div>
+      <section class="panel purchase-panel" aria-labelledby="packages-title">
+        <div class="section-heading"><div><p class="eyebrow">HATUA 1</p><h2 id="packages-title">Chagua kifurushi</h2></div><span class="step-count">01 / 03</span></div>
+        <div id="packages" class="package-grid" aria-live="polite"><div class="loading-card">Inapakia vifurushi…</div></div>
+        <div class="section-heading details-heading"><div><p class="eyebrow">HATUA 2</p><h2>Taarifa zako</h2></div><span class="step-count">02 / 03</span></div>
+        <div class="form-grid">
+          <div><label for="name">Jina <span>(si lazima)</span></label><input id="name" name="name" autocomplete="name" maxlength="80" placeholder="Andika jina lako"></div>
+          <div><label for="phone">Namba ya simu</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX" maxlength="16" aria-describedby="phone-help"><small id="phone-help" class="field-help">Mfano: 0712 345 678 au +255712345678</small></div>
+        </div>
+        <label for="method">Njia ya malipo</label>
+        <div class="payment-methods">
+  <button type="button" class="payment-option active"
+    data-method="M-Pesa">M-Pesa</button>
+
+  <button type="button" class="payment-option"
+    data-method="Mixx by Yas">Mixx by Yas</button>
+
+  <button type="button" class="payment-option"
+    data-method="Airtel Money">Airtel Money</button>
+
+  <button type="button" class="payment-option"
+    data-method="HaloPesa">HaloPesa</button>
+
+  <input type="hidden" id="method"
+    name="method" value="M-Pesa">
+</div>
+        <button id="buy" class="primary-button" type="button">Endelea na ombi la malipo <span aria-hidden="true">→</span></button>
+        <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+        <div class="payment-check">
+          <label for="paymentRef">Payment reference</label>
+          <div class="voucher-row">
+            <input id="paymentRef" type="text" autocomplete="off" placeholder="PAY-XXXXXXXXXXXX">
+            <button id="checkPayment" class="secondary-button" type="button">Angalia malipo</button>
+          </div>
+          <p id="paymentStatus" class="field-help" role="status" aria-live="polite">Hali ya malipo itaonekana hapa.</p>
+        </div>
+        <p class="security-note"><span aria-hidden="true">NOTE:</span> Usitume PIN, OTP au nenosiri lako la mobile money hapa. Kwa sasa ombi linarekodiwa tu; malipo ya simu hayaanzishwi moja kwa moja.</p>
+      </section>
+      <section class="panel voucher-panel">
+        <div class="section-heading"><div><p class="eyebrow">TAYARI UNA VOCHA?</p><h2>Tumia vocha yako</h2></div></div>
+        <div class="voucher-row"><div><label for="voucher">Namba ya vocha</label><input id="voucher" autocomplete="off" autocapitalize="characters" placeholder="TT-XXXXXXXXXX"></div><button id="redeem" class="secondary-button" type="button">Tumia vocha</button></div>
+      </section>
+      
+      <section class="panel status-panel">
+        <div class="section-heading"><div><p class="eyebrow">TUNASIKILIZA</p><h2>Tuma maoni yako</h2></div></div>
+        <label for="rating">Tathmini huduma</label>
+        <select id="rating"><option value="5">Nyota 5 — Bora sana</option><option value="4">Nyota 4 — Nzuri</option><option value="3">Nyota 3 — Wastani</option><option value="2">Nyota 2 — Haijaridhisha</option><option value="1">Nyota 1 — Mbaya</option></select>
+        <label class="feedback-label" for="feedback">Maoni (si lazima)</label>
+        <textarea id="feedback" rows="3" placeholder="Tuambie unachofikiria"></textarea>
+        <button id="sendFeedback" class="secondary-button" type="button">Tuma maoni</button>
+      </section>
+    </section>
+    <aside class="side-column">
+      <div class="side-card how-card"><div class="side-icon">⌁</div><p class="eyebrow">JINSI YA KUJIUNGA</p><h2>Hatua tatu tu.</h2><ol class="steps"><li><span>1</span><div><b>Chagua kifurushi</b><small>Angalia muda na bei kabla ya kuendelea.</small></div></li><li><span>2</span><div><b>Weka namba yako</b><small>Tumia namba unayoweza kupokea maelekezo.</small></div></li><li><span>3</span><div><b>Thibitisha malipo</b><small>Hifadhi reference ya ombi lako.</small></div></li></ol></div>
+      <div class="side-card support-card"><p class="eyebrow">UNAHITAJI MSAADA?</p><h3>TIKTECH Support</h3><p>Ikiwa ukurasa haujafunguka, fungua browser ya simu na tembelea ukurasa wa WiFi tena.</p><p class="compatibility">Inatumika kwenye Android, iPhone, tablet na laptop kupitia browser ya kawaida.</p></div>
+      
+    </aside>
+  </main>
+  <footer class="site-footer">© <span id="year"></span> TIKTECH. WiFi access portal.</footer>
+  <script src="/customer.js" defer></script>
+</body>
+</html>

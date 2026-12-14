@@ -1,0 +1,22 @@
+const fs = require('fs');
+const path = require('path');
+const Database = require('better-sqlite3');
+const file = process.env.DB_FILE || './data/wifi.sqlite';
+fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
+const db = new Database(file);
+db.pragma('journal_mode = WAL');
+db.pragma('foreign_keys = ON');
+db.exec(`
+CREATE TABLE IF NOT EXISTS admins (id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS packages (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, minutes INTEGER NOT NULL CHECK(minutes>0), price_tzs INTEGER NOT NULL CHECK(price_tzs>=0), speed_mbps INTEGER NOT NULL DEFAULT 5, devices INTEGER NOT NULL DEFAULT 1, active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS customers (id INTEGER PRIMARY KEY AUTOINCREMENT, phone TEXT UNIQUE NOT NULL, name TEXT DEFAULT '', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, last_seen TEXT);
+CREATE TABLE IF NOT EXISTS payments (id INTEGER PRIMARY KEY AUTOINCREMENT, reference TEXT UNIQUE NOT NULL, customer_id INTEGER NOT NULL REFERENCES customers(id), package_id INTEGER NOT NULL REFERENCES packages(id), amount_tzs INTEGER NOT NULL, method TEXT NOT NULL, payer_phone TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', provider_reference TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, verified_at TEXT);
+CREATE TABLE IF NOT EXISTS vouchers (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE NOT NULL, package_id INTEGER NOT NULL REFERENCES packages(id), status TEXT NOT NULL DEFAULT 'unused', customer_id INTEGER REFERENCES customers(id), used_at TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS access_grants (id INTEGER PRIMARY KEY AUTOINCREMENT, customer_id INTEGER NOT NULL REFERENCES customers(id), package_id INTEGER NOT NULL REFERENCES packages(id), payment_id INTEGER REFERENCES payments(id), starts_at TEXT NOT NULL, expires_at TEXT NOT NULL, router_status TEXT NOT NULL DEFAULT 'pending_router', router_username TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, customer_id INTEGER NOT NULL REFERENCES customers(id), rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5), message TEXT DEFAULT '', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX IF NOT EXISTS idx_payments_status_created ON payments(status, created_at);
+CREATE INDEX IF NOT EXISTS idx_payments_customer ON payments(customer_id);
+CREATE INDEX IF NOT EXISTS idx_grants_expiry_status ON access_grants(expires_at, router_status);
+CREATE INDEX IF NOT EXISTS idx_vouchers_status ON vouchers(status);
+`);
+module.exports = db;

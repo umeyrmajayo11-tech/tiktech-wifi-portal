@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="sw">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102a43"><title>TIKTECH WiFi | Dashibodi ya Mmiliki</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin-page">
+  <header class="admin-header"><a class="brand" href="/"><span class="brand-mark">T</span><span class="admin-brand-text">TIKTECH <small>WiFi</small></span></a><a href="/">← Ukurasa wa mteja</a></header>
+  <main class="admin-shell">
+    <section id="login" class="panel admin-login">
+      <p class="eyebrow">OWNER ACCESS</p><h1>LOGIN</h1><p>Karibu Mmiliki</p>
+      <label for="username">Username</label><input id="username" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+      <button id="loginBtn" class="primary-button" type="button">Ingia kwenye dashboard</button><div id="loginMsg" class="admin-login-message" role="alert"></div>
+    </section>
+    <section id="dashboard" class="hidden">
+      <div class="admin-toolbar"><div><p class="eyebrow">TIKTECH MANAGEMENT</p><h1 class="admin-title">Dashboard</h1></div><button class="secondary-button" id="logout" type="button">Logout</button></div>
+      <nav id="tabs" class="admin-nav" aria-label="Sehemu za dashibodi"><button data-tab="overview" class="active">Muhtasari</button><button data-tab="payments">Malipo</button><button data-tab="customers">Wateja</button><button data-tab="packages">Vifurushi</button><button data-tab="vouchers">Vocha</button><button data-tab="feedback">Maoni</button><button data-tab="system">Hali ya mfumo</button></nav>
+      <section id="content" class="panel admin-content" aria-live="polite">Inapakia…</section>
+    </section>
+  </main>
+  <script src="/admin.js" defer></script>
+</body>
+</html>
